@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmacia Cid Carballo, CB - Tu Farmacia de Confianza</title>
+    
+    <!-- Tailwind CSS (Estilos modernos sin escribir CSS manual) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Librería de Iconos (Lucide) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Configuración de colores personalizada para Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        emerald: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            200: '#a7f3d0',
+                            300: '#6ee7b7',
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Animaciones personalizadas */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+        .card-hover:hover .product-icon {
+            transform: scale(1.1);
+        }
+        /* Estilos base */
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+        /* Ocultar barra de scroll pero permitir deslizar */
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+.scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <!-- --- HEADER --- -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex items-center gap-2">
+                    <div class="bg-emerald-600 p-2 rounded-lg text-white">
+                        <i data-lucide="pill" class="w-7 h-7"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold text-emerald-900 leading-none">Farmacia Cid Carballo, CB</h1>
+                        <p class="text-xs text-emerald-600 font-medium tracking-wide">TU FARMACIA DE CONFIANZA</p>
+                    </div>
+                </div>
+
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+                    <a href="#" class="hover:text-emerald-600 transition-colors">Inicio</a>
+                    <a href="#promos" class="hover:text-emerald-600 transition-colors scroll-smooth">Promociones</a>
+                    <a href="#servicios" class="hover:text-emerald-600 transition-colors scroll-smooth">Servicios</a>
+                    <a href="#contacto" class="hover:text-emerald-600 transition-colors scroll-smooth">Contacto</a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden p-2 text-slate-600" onclick="toggleMobileMenu()">
+                    <i data-lucide="menu"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t p-4 space-y-4 shadow-lg transition-all duration-300">
+            <a href="#" onclick="activateLink(this)" 
+            class="mobile-link block py-2 text-slate-600 hover:text-emerald-600 transition-colors">
+            Inicio
+            </a>
+
+            <a href="#promos" onclick="activateLink(this)" 
+            class="mobile-link block py-2 text-slate-600 hover:text-emerald-600 transition-colors">
+            Promociones
+            </a>
+
+            <a href="#servicios" onclick="activateLink(this)" 
+            class="mobile-link block py-2 text-slate-600 hover:text-emerald-600 transition-colors">
+            Servicios
+            </a>
+
+            <a href="#contacto" onclick="activateLink(this)" 
+            class="mobile-link block py-2 text-slate-600 hover:text-emerald-600 transition-colors">
+            Contacto
+            </a>
+        </div>
+    </header>
+
+    <!-- --- NOTIFICATIONS --- -->
+    <div id="notification" class="fixed top-24 right-4 z-50 hidden transition-all duration-300 transform translate-x-full">
+        <div id="notification-content" class="p-4 rounded-lg shadow-xl flex items-center gap-3 border">
+            <div id="notification-icon"></div>
+            <p id="notification-message" class="font-medium text-sm"></p>
+        </div>
+    </div>
+
+    <!-- --- HERO SECTION --- -->
+    <section class="bg-emerald-600 text-white py-12 md:py-20 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
+            <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" strokeWidth="1"/>
+                    </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#grid)" />
+            </svg>
+        </div>
+        
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="max-w-2xl">
+                <span class="px-2 py-1 rounded-full text-xs font-bold bg-emerald-500/50 text-emerald-50 mb-4 inline-flex items-center gap-1">
+                    <i data-lucide="tag" class="w-3 h-3"></i> OFERTAS DEL MES
+                </span>
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 leading-tight">
+                    Cuidamos de tu salud <br/>al mejor precio.
+                </h2>
+                <p class="text-emerald-100 text-lg mb-8 max-w-lg">
+                    Descubre nuestras promociones exclusivas en parafarmacia, cosmética y salud. Calidad farmacéutica garantizada.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <button onclick="document.getElementById('promos').scrollIntoView({behavior: 'smooth'})" class="bg-white text-emerald-700 border border-emerald-200 hover:bg-emerald-50 px-6 py-2 rounded-lg font-medium transition-colors">
+                        Ver Ofertas
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- MAIN CONTENT --- -->
+    <main class="container mx-auto px-4 py-12" id="promos">
+        
+        <div class="max-w-4xl mx-auto mb-12 flex flex-col md:flex-row gap-4">
+            
+            <div class="relative flex-1">
+                <input type="text" id="searchInput" placeholder="Buscar producto, marca o categoría..." 
+                    class="w-full pl-12 pr-4 py-3 rounded-xl border border-slate-200 shadow-sm focus:ring-4 focus:ring-emerald-100 focus:border-emerald-500 outline-none transition-all text-lg"
+                    oninput="filterProducts()">
+                <div class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">
+                    <i data-lucide="search"></i>
+                </div>
+            </div>
+
+            <div class="relative w-full md:w-64">
+                <select id="categorySelect" onchange="filterByCategory(this.value)" 
+                    class="w-full h-full appearance-none bg-white border border-slate-200 text-slate-700 py-3 px-4 pr-8 rounded-xl leading-tight focus:outline-none focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 font-medium shadow-sm transition-all cursor-pointer">
+                    <option value="Todas">Todas las categorías</option>
+                    </select>
+                
+                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-slate-500">
+                    <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
+                </div>
+            </div>
+
+        </div>
+        
+        <p id="searchStats" class="text-center text-sm text-slate-500 -mt-8 mb-8 hidden"></p>
+
+        <div class="relative group">
+            
+            <button onclick="scrollGrid('left')" 
+                class="absolute left-0 top-1/2 -translate-y-1/2 -ml-4 z-10 hidden md:flex items-center justify-center w-12 h-12 bg-white rounded-full shadow-lg border border-slate-100 text-slate-600 hover:text-emerald-600 hover:scale-110 transition-all cursor-pointer opacity-0 group-hover:opacity-100">
+                <i data-lucide="chevron-left" class="w-6 h-6"></i>
+            </button>
+
+            <div id="productGrid" class="flex overflow-x-auto pb-8 gap-6 snap-x snap-mandatory scrollbar-hide scroll-smooth">
+                </div>
+
+            <button onclick="scrollGrid('right')" 
+                class="absolute right-0 top-1/2 -translate-y-1/2 -mr-4 z-10 hidden md:flex items-center justify-center w-12 h-12 bg-white rounded-full shadow-lg border border-slate-100 text-slate-600 hover:text-emerald-600 hover:scale-110 transition-all cursor-pointer opacity-0 group-hover:opacity-100">
+                <i data-lucide="chevron-right" class="w-6 h-6"></i>
+            </button>
+
+        </div>
+
+        <div id="noResults" class="hidden text-center py-20 text-slate-400">
+            <i data-lucide="search" class="w-12 h-12 mx-auto mb-4 opacity-20"></i>
+            <p class="text-xl font-medium">No se encontraron productos.</p>
+            <p>Intenta con otra búsqueda o revisa el filtro.</p>
+        </div>
+    </main>
+
+    <section id="servicios" class="bg-emerald-50 py-20 relative overflow-hidden">
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 bg-emerald-100 rounded-full blur-3xl opacity-50 pointer-events-none"></div>
+
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-emerald-600 font-bold tracking-wider text-sm uppercase">Cuidamos de ti</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-800 mt-2">Nuestros Servicios Farmacéuticos</h2>
+                <p class="text-slate-600 mt-4">Más allá de dispensar medicamentos, ofrecemos servicios integrales para mejorar tu calidad de vida.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 border border-emerald-100 group">
+                    <div class="w-14 h-14 bg-emerald-100 rounded-xl flex items-center justify-center text-emerald-600 mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="heart-pulse" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-3">Control de Tensión</h3>
+                    <p class="text-slate-600 leading-relaxed">Monitorización y seguimiento de tu presión arterial. Te ayudamos a prevenir riesgos cardiovasculares.</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 border border-emerald-100 group">
+                    <div class="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600 mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="baby" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-3">Atención Infantil</h3>
+                    <p class="text-slate-600 leading-relaxed">Asesoramiento en nutrición, peso y cuidado de la piel para bebés y niños en crecimiento.</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 border border-emerald-100 group">
+                    <div class="w-14 h-14 bg-orange-100 rounded-xl flex items-center justify-center text-orange-600 mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="sun" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-3">Dermocosmética</h3>
+                    <p class="text-slate-600 leading-relaxed">Análisis de piel gratuito y recomendación de rutinas personalizadas para cada tipo de piel.</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 border border-emerald-100 group">
+                    <div class="w-14 h-14 bg-purple-100 rounded-xl flex items-center justify-center text-purple-600 mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="tablet" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-3">SPD (Dosificación)</h3>
+                    <p class="text-slate-600 leading-relaxed">Organizamos tu medicación semanal en blísters personalizados para evitar olvidos y errores.</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 border border-emerald-100 group">
+                    <div class="w-14 h-14 bg-red-100 rounded-xl flex items-center justify-center text-red-600 mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="activity" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-3">Test Rápidos</h3>
+                    <p class="text-slate-600 leading-relaxed">Pruebas de glucosa, colesterol y triglicéridos con resultados inmediatos en la farmacia.</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 border border-emerald-100 group">
+                    <div class="w-14 h-14 bg-teal-100 rounded-xl flex items-center justify-center text-teal-600 mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="leaf" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-3">Fitoterapia</h3>
+                    <p class="text-slate-600 leading-relaxed">Amplia gama de plantas medicinales y suplementos naturales con consejo profesional.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+                
+                <div>
+                    <span class="text-emerald-600 font-bold tracking-wider text-sm uppercase">Estamos cerca de ti</span>
+                    <h2 class="text-3xl md:text-4xl font-bold text-slate-800 mt-2 mb-6">Contacta con nosotros</h2>
+                    <p class="text-slate-600 mb-8 text-lg">¿Tienes dudas sobre un medicamento o necesitas encargar un producto? Escríbenos o ven a visitarnos.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="bg-emerald-50 p-3 rounded-lg text-emerald-600">
+                                <i data-lucide="map-pin" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-800">Dirección</h4>
+                                <p class="text-slate-600">Rúa da Oliva 30, 36001<br>Pontevedra, España</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="bg-emerald-50 p-3 rounded-lg text-emerald-600">
+                                <i data-lucide="phone" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-800">Teléfono</h4>
+                                <p class="text-slate-600">+34 986 85 00 00</p>
+                                <p class="text-xs text-emerald-600 font-medium">Atendemos WhatsApp</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="bg-emerald-50 p-3 rounded-lg text-emerald-600">
+                                <i data-lucide="clock" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-800 mb-1">Horario de Apertura</h4>
+                                <ul class="text-sm text-slate-600 space-y-1">
+                                    <li class="flex justify-between w-48"><span>Lunes - Viernes:</span> <span class="font-medium">9:00 - 21:00</span></li>
+                                    <li class="flex justify-between w-48"><span>Sábados:</span> <span class="font-medium">10:00 - 14:00</span></li>
+                                    <li class="flex justify-between w-48 text-red-500"><span>Domingos:</span> <span>Cerrado</span></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl shadow-xl border border-slate-100 p-8">
+                    <form id="contactForm" onsubmit="handleContact(event)" class="space-y-5">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-1">Nombre</label>
+                                <input type="text" name="nombre" required class="w-full px-4 py-3 rounded-lg border border-slate-200 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all" placeholder="Tu nombre">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-1">Teléfono</label>
+                                <input type="tel" name="telefono"class="w-full px-4 py-3 rounded-lg border border-slate-200 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all" placeholder="600 000 000">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Correo Electrónico</label>
+                            <input type="email" name="email" required class="w-full px-4 py-3 rounded-lg border border-slate-200 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all" placeholder="ejemplo@correo.com">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Mensaje o Consulta</label>
+                            <textarea name="mensaje" required rows="4" class="w-full px-4 py-3 rounded-lg border border-slate-200 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all" placeholder="¿En qué podemos ayudarte?"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-emerald-600 text-white font-bold py-3 rounded-lg hover:bg-emerald-700 transition-colors shadow-lg shadow-emerald-200 transform active:scale-95 duration-200">
+                            Enviar Mensaje
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- FOOTER --- -->
+    <footer class="bg-slate-900 text-slate-300 py-12 mt-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-4 flex items-center gap-2">
+                        <i data-lucide="pill" class="text-emerald-500"></i> Farmacia Cid Carballo, CB
+                    </h4>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="map-pin" class="text-emerald-500 w-4 h-4 mt-1"></i>
+                            <span>Rúa da Oliva 30, <br/>36001 Pontevedra, España</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="phone" class="text-emerald-500 w-4 h-4"></i>
+                            <span>+34 912 345 678</span>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-4">Enlaces Rápidos</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-emerald-400">Aviso Legal</a></li>
+                        <li><a href="#" class="hover:text-emerald-400">Política de Privacidad</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-4">Síguenos</h4>
+                    <div class="flex gap-4">
+                        <a href="#" class="bg-slate-800 p-2 rounded-full hover:bg-emerald-600 hover:text-white transition-colors"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                        <a href="#" class="bg-slate-800 p-2 rounded-full hover:bg-emerald-600 hover:text-white transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-6">© 2025 Farmacia Cid Carballo, CB.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- --- JAVASCRIPT --- -->
+    <script>
+    // --- CONFIGURACIÓN ---
+    const CSV_FILE_PATH = './promociones.csv';
+    const IMAGES_FOLDER_PATH = './imagenes/';
+
+    // Estado de la aplicación
+    let products = [];
+    
+    // Al cargar la página, intentamos leer el CSV automáticamente
+    document.addEventListener('DOMContentLoaded', () => {
+        loadCsvAutomatically();
+        lucide.createIcons();
+    });
+
+    // --- CARGA AUTOMÁTICA DEL CSV ---
+    async function loadCsvAutomatically() {
+        try {
+            // Añadimos ?v=NUMERO_ALEATORIO para que el navegador no use la memoria caché
+            // y siempre descargue la versión más reciente que subió el dueño.
+            const cacheBuster = `?v=${new Date().getTime()}`;
+            const fileUrl = CSV_FILE_PATH + cacheBuster;
+
+            const response = await fetch(fileUrl);
+            
+            if (!response.ok) throw new Error(`No se encontró el archivo`);
+            const text = await response.text();
+            processCSVData(text);
+        } catch (error) {
+            console.error("Error cargando CSV:", error);
+            showNotification("No se pudo cargar el catálogo actualizado.", 'error');
+        }
+    }
+
+    // --- PROCESADOR DE TEXTO CSV ---
+    function processCSVData(csvText) {
+        const lines = csvText.split('\n');
+        const newProducts = [];
+
+        // Empezamos en i=1 para saltar la cabecera
+        for (let i = 1; i < lines.length; i++) {
+            const line = lines[i].trim();
+            if (line) {
+                const cols = line.split(',');
+                if (cols.length >= 4) {
+                    const original = parseFloat(cols[2]);
+                    const promo = parseFloat(cols[3]);
+                    let descuento = "0%";
+                    if (original > 0) {
+                        const descVal = Math.round(((original - promo) / original) * 100);
+                        descuento = `${descVal}%`;
+                    }
+
+                    // Ahora 'cols[4]' contiene el nombre del archivo (ej: "foto.jpg")
+                    newProducts.push({
+                        id: i,
+                        nombre: cols[0]?.trim() || "Producto",
+                        categoria: cols[1]?.trim() || "General",
+                        precioOriginal: original || 0,
+                        precioPromo: promo || 0,
+                        descuento: descuento,
+                        imagen: cols[4]?.trim() || "" // Nombre del archivo
+                    });
+                }
+            }
+        }
+
+        if (newProducts.length > 0) {
+            products = newProducts;
+            populateCategoryDropdown();             
+            renderProducts(products);
+            showNotification(`Catálogo actualizado: ${newProducts.length} productos.`, 'success');
+        }
+    }
+
+    // --- RENDERIZADO (VISUALIZACIÓN CON IMÁGENES) ---
+    function renderProducts(data) {
+        const grid = document.getElementById('productGrid');
+        const noResults = document.getElementById('noResults');
+        
+        grid.innerHTML = '';
+
+        if (!data || data.length === 0) {
+            grid.classList.add('hidden');
+            noResults.classList.remove('hidden');
+            return;
+        }
+
+        grid.classList.remove('hidden');
+        noResults.classList.add('hidden');
+
+        data.forEach(item => {
+            const card = document.createElement('div');
+            card.className = "min-w-[280px] w-80 md:w-72 bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300 card-hover overflow-hidden flex flex-col animate-fade-in snap-center";            // --- LÓGICA HÍBRIDA INTELIGENTE ---
+            let imagePath = 'https://via.placeholder.com/150?text=Sin+Imagen'; // Por defecto
+            
+            if (item.imagen && item.imagen.trim() !== "") {
+                if (item.imagen.startsWith('http') || item.imagen.startsWith('https')) {
+                    // Es un enlace externo (copiado de internet)
+                    imagePath = item.imagen;
+                } else {
+                    // Es un archivo local (subido a la carpeta imagenes)
+                    // Aseguramos que use la constante IMAGES_FOLDER_PATH que definimos al principio
+                    imagePath = IMAGES_FOLDER_PATH + item.imagen;
+                }
+            }
+            // ----------------------------------
+
+            card.innerHTML = `
+                <div class="h-48 bg-slate-50 relative flex items-center justify-center overflow-hidden">
+                    <img src="${imagePath}" alt="${item.nombre}" 
+                         class="w-full h-full object-contain p-4 product-icon transition-transform duration-300"
+                         onerror="this.src='https://via.placeholder.com/150?text=Error+Imagen'">
+                    
+                    <div class="absolute top-3 right-3 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-md shadow-sm">
+                        -${item.descuento}
+                    </div>
+                </div>
+
+                <div class="p-5 flex-1 flex flex-col justify-between">
+                    <div class="flex justify-between items-start gap-3">
+                        <div class="flex flex-col">
+                            <div class="text-xs font-medium text-emerald-600 mb-1 uppercase tracking-wider">${item.categoria}</div>
+                            <h3 class="font-bold text-slate-800 text-lg leading-tight line-clamp-3">${item.nombre}</h3>
+                        </div>
+
+                        <div class="flex flex-col items-end shrink-0">
+                            <span class="text-slate-400 text-xs line-through">${item.precioOriginal.toFixed(2)}€</span>
+                            <span class="text-xl font-bold text-emerald-700">${item.precioPromo.toFixed(2)}€</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+        
+        lucide.createIcons();
+    }
+
+    // --- FUNCIONES AUXILIARES (Filtros, Notificaciones, etc.) ---
+    function filterProducts() {
+        const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+        const stats = document.getElementById('searchStats');
+        const filtered = products.filter(p => p.nombre.toLowerCase().includes(searchTerm) || p.categoria.toLowerCase().includes(searchTerm));
+        if (searchTerm) {
+            stats.textContent = `Mostrando resultados para "${searchTerm}"`;
+            stats.classList.remove('hidden');
+        } else {
+            stats.classList.add('hidden');
+        }
+        renderProducts(filtered);
+    }
+
+    function populateCategoryDropdown() {
+        const select = document.getElementById('categorySelect');
+        
+        // 1. Extraemos las categorías únicas usando un Set
+        // Esto revisa todos los productos cargados y saca una lista sin repetidos
+        const categories = new Set(products.map(p => p.categoria));
+        
+        // 2. Las convertimos a array y las ordenamos alfabéticamente
+        const sortedCategories = Array.from(categories).sort();
+
+        // 3. Limpiamos el select y volvemos a poner la opción "Todas"
+        select.innerHTML = '<option value="Todas">Todas las categorías</option>';
+
+        // 4. Creamos una etiqueta <option> por cada categoría encontrada
+        sortedCategories.forEach(cat => {
+            const option = document.createElement('option');
+            option.value = cat;
+            option.textContent = cat;
+            select.appendChild(option);
+        });
+    }
+
+    function filterByCategory(category) {
+        if (category === 'Todas') {
+            renderProducts(products);
+            // Limpiamos el buscador si se resetea la categoría
+            document.getElementById('searchInput').value = "";
+        } else {
+            // Filtramos buscando coincidencia exacta o parcial
+            const filtered = products.filter(p => 
+                p.categoria.toLowerCase().includes(category.toLowerCase())
+            );
+            renderProducts(filtered);
+        }
+    }
+
+    // --- FUNCIÓN CONTACTO POR EMAIL ---
+    async function handleContact(event) {
+        event.preventDefault(); 
+        
+        const form = event.target;
+        const btn = form.querySelector('button');
+        const originalText = btn.textContent;
+        
+        // 1. Efecto visual de carga
+        btn.textContent = 'Enviando correo...';
+        btn.disabled = true;
+
+        // 2. Preparamos los datos
+        const formData = new FormData(form);
+
+        // CONFIGURACIÓN EXTRA PARA FORMSUBMIT
+        // Desactivamos el captcha para que sea directo
+        formData.append("_captcha", "false");
+        // Ponemos un asunto bonito al correo
+        formData.append("_subject", "Nueva Consulta Web Farmacia");
+        // Para que responda en formato JSON (necesario para que no te saque de la página)
+        formData.append("_template", "table"); 
+
+        try {
+            // 3. Enviamos a FormSubmit
+            const emailDestino = "pelayolt@gmail.com"; 
+            
+            const response = await fetch(`https://formsubmit.co/ajax/${emailDestino}`, {
+                method: "POST",
+                body: formData
+            });
+
+            const result = await response.json();
+
+            if (response.ok) {
+                form.reset(); 
+                showNotification('Correo enviado correctamente. Te responderemos pronto.', 'success');
+            } else {
+                throw new Error('Error en el servicio de correo');
+            }
+
+        } catch (error) {
+            console.error(error);
+            showNotification('Error al enviar. Por favor llama al teléfono fijo.', 'error');
+        } finally {
+            // 4. Restauramos el botón
+            btn.textContent = originalText;
+            btn.disabled = false;
+        }
+    }
+
+    // --- FUNCIÓN PARA CAMBIAR COLOR ACTIVO EN MÓVIL ---
+    function activateLink(element) {
+        // 1. Buscamos todos los enlaces del menú móvil
+        const links = document.querySelectorAll('.mobile-link');
+
+        // 2. Les quitamos el color verde y la negrita a TODOS (los reseteamos a gris)
+        links.forEach(link => {
+            link.classList.remove('text-emerald-600', 'font-medium'); // Quitamos estilo activo
+            link.classList.add('text-slate-600'); // Ponemos estilo inactivo
+        });
+
+        // 3. Le ponemos el color verde y negrita SOLO al que hemos pinchado
+        element.classList.remove('text-slate-600');
+        element.classList.add('text-emerald-600', 'font-medium');
+
+        // 4. Cerramos el menú automáticamente para que se vea la sección
+        toggleMobileMenu();
+    }
+
+    // --- SCROLL HORIZONTAL (FLECHAS) ---
+    function scrollGrid(direction) {
+        const grid = document.getElementById('productGrid');
+        // Cantidad de desplazamiento: 300px (aprox el ancho de una tarjeta)
+        const scrollAmount = 300; 
+
+        if (direction === 'left') {
+            grid.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+        } else {
+            grid.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+        }
+    }
+
+    function toggleModal(show) { const modal = document.getElementById('admin-modal'); if(modal) modal.style.display = show ? 'flex' : 'none'; }
+    function toggleMobileMenu() { document.getElementById('mobile-menu').classList.toggle('hidden'); }
+    function showNotification(msg, type) {
+        const notif = document.getElementById('notification');
+        const content = document.getElementById('notification-content');
+        document.getElementById('notification-message').textContent = msg;
+        document.getElementById('notification-icon').innerHTML = type === 'error' ? '<i data-lucide="alert-circle"></i>' : '<i data-lucide="check-circle"></i>';
+        content.className = type === 'error' ? "p-4 rounded-lg shadow-xl flex items-center gap-3 border bg-red-100 text-red-800 border-red-200" : "p-4 rounded-lg shadow-xl flex items-center gap-3 border bg-emerald-100 text-emerald-800 border-emerald-200";
+        notif.classList.remove('hidden', 'translate-x-full'); notif.classList.add('translate-x-0');
+        lucide.createIcons();
+        setTimeout(() => { notif.classList.add('translate-x-full'); setTimeout(() => notif.classList.add('hidden'), 300); }, 4000);
+    }
+    // Funciones no usadas en modo automático pero mantenidas para evitar errores de referencia en el HTML
+    function downloadTemplate() {}
+    function handleFileUpload(input) {}
+    function resetData() { location.reload(); }
+</script>
+</body>
+</html>
